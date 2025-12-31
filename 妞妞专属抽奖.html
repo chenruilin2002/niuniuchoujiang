@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易随机抽奖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f8ff;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .lottery-box {
+            width: 350px;
+            height: 200px;
+            border: 4px solid #ff6b81;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: #2f3542;
+            margin-bottom: 40px;
+            background-color: #fff;
+            transition: all 0.3s ease;
+        }
+        .lottery-box.active {
+            animation: shake 0.8s ease;
+        }
+        @keyframes shake {
+            0%, 100% {transform: translateX(0);}
+            20% {transform: translateX(-10px);}
+            40% {transform: translateX(10px);}
+            60% {transform: translateX(-8px);}
+            80% {transform: translateX(8px);}
+        }
+        #draw-btn {
+            padding: 12px 40px;
+            font-size: 20px;
+            background-color: #ff6b81;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #draw-btn:hover {
+            background-color: #ff4757;
+        }
+        #draw-btn:disabled {
+            background-color: #a4b0be;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="lottery-box" id="result-box">
+        点击抽奖
+    </div>
+    <button id="draw-btn" onclick="startDraw()">开始抽奖</button>
+
+    <script>
+        // 奖项列表
+        const prizes = ["一等奖", "二等奖", "三等奖", "四等奖"];
+        let isDrawing = false;
+
+        function startDraw() {
+            if (isDrawing) return;
+            isDrawing = true;
+            const resultBox = document.getElementById("result-box");
+            const drawBtn = document.getElementById("draw-btn");
+            
+            // 禁用按钮，添加晃动动画
+            drawBtn.disabled = true;
+            resultBox.classList.add("active");
+            resultBox.textContent = "抽奖中...";
+
+            // 随机延迟后显示结果，模拟抽奖过程
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * prizes.length);
+                resultBox.textContent = prizes[randomIndex];
+                resultBox.classList.remove("active");
+                drawBtn.disabled = false;
+                isDrawing = false;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
